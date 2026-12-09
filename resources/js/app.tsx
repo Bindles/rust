@@ -9,8 +9,8 @@ void createInertiaApp({
 });
 
 if (import.meta.env.DEV && typeof document !== 'undefined') {
-    document.addEventListener('laravel:restarted', (event) => {
-        event.preventDefault();
-        router.reload();
-    });
+    const reload = () => router.reload();
+
+    document.addEventListener('laravel:restarted', reload);
+    import.meta.hot?.dispose(() => document.removeEventListener('laravel:restarted', reload));
 }

@@ -104,6 +104,8 @@ function ArrowIcon() {
             viewBox="0 0 10 11"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
             className="h-2.5 w-2.5"
         >
             <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" strokeLinecap="square" />
@@ -118,6 +120,7 @@ function LaravelWordmark({ className }: { className?: string }) {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-label="Laravel"
+            role="img"
             className={className}
         >
             <path d="M17.2036 -3H0V102.197H49.5189V86.7187H17.2036V-3Z" fill="currentColor" />

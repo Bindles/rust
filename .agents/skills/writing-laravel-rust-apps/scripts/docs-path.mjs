@@ -1,7 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
-const rustc = execFileSync('rustc', ['-vV'], { encoding: 'utf8' });
+let rustc;
+
+try {
+    rustc = execFileSync('rustc', ['-vV'], { encoding: 'utf8' });
+} catch {
+    console.error('could not run `rustc`; install the Rust toolchain or add it to PATH');
+    process.exit(1);
+}
+
 const host = rustc.match(/^host:\s*(\S+)/m)?.[1];
 
 if (!host) {
@@ -23,6 +31,7 @@ try {
     try {
         raw = execFileSync('cargo', args, execOptions);
     } catch (error) {
+        console.error('could not read cargo metadata; check that the Rust toolchain is installed and run this from the application directory');
         process.exit(error.status ?? 1);
     }
 }

@@ -19,18 +19,15 @@ export default defineConfig(({ isSsrBuild }) => ({
         laravel({
             input: 'resources/js/app.tsx',
             refresh: ['resources/views/**'],
-            // The Rust server uses HTTP by default.
             detectTls: false,
         }),
         inertia(),
         react(),
         tailwindcss(),
     ]),
-    // The deployed SSR server runs alongside the binary without node_modules.
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     server: {
         host: 'localhost',
-        // The app writes to storage/ and Cargo to target/: neither is a change to the frontend.
         watch: { ignored: ['**/storage/**', '**/target/**'] },
     },
 }));

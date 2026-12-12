@@ -100,7 +100,16 @@ Prefer faking notifications as a whole (`notification::fake()`) rather than faki
 
 ## 4. Testing Jobs, Listeners, and Scheduled Code Directly
 
-Keep job, listener, and scheduled-task tests in their own focused test files (e.g., `tests/process_post_job.rs`). Cargo treats only the files directly in `tests/` as test targets, so a test under a subdirectory such as `tests/jobs/` never runs unless you declare it in `Cargo.toml`.
+Keep job, listener, and scheduled-task tests in focused files directly under `tests/`, such as `tests/process_post_job.rs`.
+
+If you group tests in a subdirectory, declare each file as a module in the group's `main.rs`. For example, to include `tests/jobs/process_post.rs` and `tests/jobs/send_email.rs`, add the following to `tests/jobs/main.rs`:
+
+```rust
+mod process_post;
+mod send_email;
+```
+
+Cargo discovers `tests/jobs/main.rs` as the `jobs` test target without any changes to `Cargo.toml`. Run `cargo test --test jobs` to run the group or `cargo test --test jobs process_post::` to run just the `process_post` module.
 
 ### Jobs
 

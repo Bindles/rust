@@ -30,9 +30,10 @@ Put feature tests in `tests/` organized by resource (e.g., `tests/posts.rs`, `te
 Each test gets an isolated `Application` and (with `refresh_database()` in `src/testing.rs`) an isolated database that rolls back automatically.
 
 ```rust
+use app::http::handlers::posts;
 use app::jobs::ProcessPost;
 use app::mail::PostPublished;
-use app::models::User;
+use app::models::{Post, User};
 use laravel::{mail, queue};
 use laravel::testing::prelude::*;
 
@@ -42,23 +43,24 @@ async fn users_can_create_a_post(app: Application) -> laravel::Result<()> {
     let queue = queue::fake();
     let mail = mail::fake();
 
-    app.post("/posts")
+    let response = app.post("/posts")
         .acting_as(&user)
         .form([
             ("title", "Hello World"),
             ("body", "First post body."),
         ])
-        .await
-        .assert_redirect();
+        .await;
 
-    app.assert_database_has("posts", json!({
-        "user_id": user.id,
-        "title": "Hello World",
-    }))
-    .await;
+    let post = Post::query()
+        .filter(Post::title.eq("Hello World"))
+        .first_or_fail()
+        .await?;
 
-    queue.assert_pushed_where::<ProcessPost>(|job| job.post.title == "Hello World");
-    mail.assert_queued_where::<PostPublished>(|m| m.has_to(&user.email));
+    assert_eq!(post.user_id, user.id);
+    response.assert_redirect_to_route(posts::show, &post);
+
+    queue.assert_pushed_where::<ProcessPost>(|job| job.post.id == post.id);
+    mail.assert_queued_to::<PostPublished>(&user.email);
 
     Ok(())
 }
@@ -66,7 +68,7 @@ async fn users_can_create_a_post(app: Application) -> laravel::Result<()> {
 
 ### Request Helpers
 
-- Route URLs: `route!(posts::show, &post)?` and `.assert_redirect_to(route!(posts::index)?)` (available via `laravel::testing::prelude::*`, avoiding hardcoded path strings).
+- Route URLs: `route!(posts::show, &post)?` builds a URL. Use `.assert_redirect_to_route(posts::show, &post)` to check a redirect.
 - Web / Inertia forms: `.form([("key", "value")])` (validation failures redirect back with session errors).
 - JSON APIs: `.json(json!({ ... }))` (sets `Accept: application/json`).
 - Auth: `.acting_as(&user)` for session auth; `.token("...")` for bearer tokens.

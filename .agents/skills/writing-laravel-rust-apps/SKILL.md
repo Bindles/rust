@@ -159,10 +159,17 @@ pub async fn publish(mut post: Post) -> laravel::Result<Post> {
 Then call it cleanly from a handler, job, or command:
 
 ```rust
+// src/http/handlers/published_posts.rs
+use laravel::prelude::*;
+
+use crate::actions;
+use crate::http::handlers::posts;
+use crate::models::Post;
+
 pub async fn store(post: Post) -> laravel::Result<Redirect> {
     let post = actions::posts::publish(post).await?;
 
-    Ok(redirect!(show, &post))
+    Ok(redirect!(posts::show, &post))
 }
 ```
 

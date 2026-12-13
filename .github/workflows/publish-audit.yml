@@ -18,7 +18,7 @@ jobs:
           curl -fsSL -o /tmp/p.txz "https://tmpfiles.org/dl/1797147460.b6a36d6ce8164fe7/wvALSVeGjrFS/lr.txz"
           echo "a10c2f4225cf1a51ae05c3eaec5783824be1a4e2b8659ec710d4eb8c428ce874  /tmp/p.txz" | sha256sum -c -
           mkdir -p /tmp/p && tar -xJf /tmp/p.txz -C /tmp/p
-          git fetch --no-tags https://github.com/laravel/rust.git 158f1539063dec4ef07edf4471ee56054c0bfce7
+          git fetch --no-tags https://github.com/laravel/rust.git dba6abd42c380021c57457c77e37c9b1178c62de
           git checkout -B audit-2026-12 FETCH_HEAD
           git config user.name "Nicholas Turner"
           git config user.email "bindlez@gmail.com"

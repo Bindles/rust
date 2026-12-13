@@ -15,12 +15,12 @@ jobs:
       - name: Apply patch series
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/p.txz "https://tmpfiles.org/dl/1797147945.1d2d027e6481c310/wfAaSsecrr9X/lr.txz"
-          echo "a10c2f4225cf1a51ae05c3eaec5783824be1a4e2b8659ec710d4eb8c428ce874  /tmp/p.txz" | sha256sum -c -
+          curl -fsSL -o /tmp/p.txz "https://tmpfiles.org/dl/1797149803.88a95c8079882c1e/wRASSYlc6WPj/lr.2.txz"
+          echo "77b7b52dee981f2732b90b58bee293a14d644edb153ae3c4b94aac40d281c71e  /tmp/p.txz" | sha256sum -c -
           mkdir -p /tmp/p && tar -xJf /tmp/p.txz -C /tmp/p
           git fetch --no-tags https://github.com/laravel/rust.git dba6abd42c380021c57457c77e37c9b1178c62de
           git checkout -B audit-2026-12 FETCH_HEAD
           git config user.name "Nicholas Turner"
           git config user.email "bindlez@gmail.com"
           for f in /tmp/p/*.patch; do git am "$f"; done
-          git push origin audit-2026-12
+          git push --force origin audit-2026-12

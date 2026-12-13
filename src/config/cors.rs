@@ -11,7 +11,7 @@ fn cors() -> Cors {
         origin_patterns: Vec::new(),
         headers: Allowed::Any,
         exposed_headers: Vec::new(),
-        max_age: Some(0.seconds().into()),
+        max_age: Some(86_400.seconds().into()),
         credentials: false,
     }
 }

@@ -2,11 +2,7 @@ import { Head } from '@inertiajs/react';
 
 import { RustArtwork } from '../welcome/artwork';
 
-interface Props {
-    laravelVersion: string;
-}
-
-export default function Welcome({ laravelVersion }: Props) {
+export default function Welcome() {
     return (
         <>
             <Head title="Laravel" />
@@ -69,9 +65,6 @@ export default function Welcome({ laravelVersion }: Props) {
                                 </li>
                             </ul>
 
-                            <p className="mt-6 text-[#706f6c] lg:mt-8 dark:text-[#A1A09A]">
-                                Laravel Rust v{laravelVersion}
-                            </p>
                         </div>
 
                         <div className="relative -mb-px aspect-[335/364] w-full shrink-0 overflow-hidden rounded-t-lg lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-r-lg">
